@@ -21,13 +21,16 @@ API. Read `docs/plan.md` and `docs/adr/` first.
 
 ## Commands
 
-- Lint: `cargo fmt --all && cargo clippy --all-targets -- -D warnings`
-- Types: `npm run typecheck` (`frontend/src/autumn-react.d.ts`)
-- Rust tests: `cargo test`
-- Loader tests: `npm ci && npm test`
-- End-to-end: `cargo build --example react_demo && npm run test:e2e`
-- Rebuild the demo bundle: `npm run build:islands` (commit the output)
-- Coverage: `cargo llvm-cov --all-targets --summary-only` (keep ≥ 85%)
+CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xtask list` shows the commands. `cargo xtask ci` runs all CI tasks in order. A new CI step is a task plus one `run: cargo xtask <task>` line. Do not put logic in the YAML.
+
+- Lint: `cargo fmt --all && cargo xtask clippy`
+- Types: `cargo xtask types` (`frontend/src/autumn-react.d.ts`)
+- Rust tests: `cargo xtask test`
+- Loader tests: `cargo xtask browser-setup && cargo xtask loader` (`npm test` runs them without coverage)
+- End-to-end: `cargo xtask e2e`
+- Rebuild the demo bundle: `npm run build:islands` (commit the output). `cargo xtask bundle-check` checks it.
+- Coverage: `cargo xtask coverage` (keep ≥ 85%)
+- Package: `cargo xtask package`
 
 ## Rules
 
