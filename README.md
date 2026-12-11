@@ -228,12 +228,14 @@ Open <http://127.0.0.1:3000>. The demo runs in the `dev` profile. In
 ## Development
 
 ```sh
-cargo test                         # Rust tests, doc tests, demo smoke tests
-npm ci && npm test                 # loader tests: real React 19, Chromium
-npm run test:coverage              # the same, with loader line coverage
-npm run typecheck                  # autumn-react.d.ts
-cargo build --example react_demo && npm run test:e2e
+cargo xtask test                   # Rust tests, doc tests, demo smoke tests
+cargo xtask browser-setup          # npm packages and Playwright Chromium, one time
+npm test                           # loader tests: real React 19, Chromium
+cargo xtask loader                 # the same, with loader line coverage
+cargo xtask types                  # autumn-react.d.ts
+cargo xtask e2e                    # demo, real htmx, default CSP
 npm run build:islands              # rebuild examples/islands/
+cargo xtask ci                     # each CI gate, in order
 ```
 
 See the
